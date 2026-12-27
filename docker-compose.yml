@@ -1,0 +1,46 @@
+services:
+  web1:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      GREETING: "${GREETING}"
+    volumes:
+      - shared-data:/data
+    networks:
+      - hello-net
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          from urllib.request import Request, urlopen
+          req = Request("http://127.0.0.1:5000/", method="OPTIONS")
+          urlopen(req, timeout=2).close()
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  web2:
+    build: .
+    ports:
+      - "5003:5000"
+    environment:
+      GREETING: "${GREETING}"
+    volumes:
+      - shared-data:/data
+    networks:
+      - hello-net
+    depends_on:
+      web1:
+        condition: service_healthy
+
+volumes:
+  shared-data:
+    name: hello-compose-data
+
+networks:
+  hello-net:
+    driver: bridge

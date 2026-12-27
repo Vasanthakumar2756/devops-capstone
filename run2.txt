@@ -1,0 +1,29 @@
+
+PLAY [Deploy Flask with Docker] ************************************************
+
+TASK [Create the application directory] ****************************************
+ok: [localhost]
+
+TASK [Copy application files] **************************************************
+ok: [localhost] => (item=app.py)
+ok: [localhost] => (item=requirements.txt)
+ok: [localhost] => (item=Dockerfile)
+ok: [localhost] => (item=.dockerignore)
+
+TASK [Build the Docker image] **************************************************
+ok: [localhost]
+
+TASK [Run the container on port 5002] ******************************************
+ok: [localhost]
+
+TASK [Check application URL] ***************************************************
+ok: [localhost]
+
+TASK [Display application response] ********************************************
+ok: [localhost] => {
+    "msg": "Hello from Python using version 2! Visits: 4\n"
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
